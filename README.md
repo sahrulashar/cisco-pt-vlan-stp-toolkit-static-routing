@@ -96,6 +96,14 @@ R-ISP cukup satu route: `192.168.10.0/25` mencakup seluruh subnet kantor (192.16
 
 ![Ping R1 ke switch dan internet](screnshoot/r1-ping-switch-dan-internet.png)
 
+### Uji Kegagalan & STP Toolkit
+
+| Uji | Hasil |
+|---|---|
+| Shutdown SW1 Fa0/1 (link SW1 ke SW2) | SW2 memakai Fa0/2 (lewat SW3) sebagai root port baru. Konvergensi sekitar 50 detik: Max Age 20 detik + Listening 15 detik + Learning 15 detik |
+| Switch liar dicolok ke port PC di SW3 | BPDU Guard membuat port **err-disabled**. Dipulihkan dengan mencabut switch, memasang kembali PC, lalu `shutdown` dan `no shutdown` |
+| SW-TAMU diubah ke priority 0 | Root Guard membuat SW3 Fa0/20 **BKN (root inconsistent)**. Port kembali normal secara otomatis setelah priority SW-TAMU dikembalikan |
+
 ## Pelajaran dari Troubleshooting
 
 - **STP berjalan per VLAN.** Switch yang tidak memiliki VLAN 30 tidak ikut topologi STP VLAN 30, sehingga jalur lewat switch tersebut tidak terlihat.
